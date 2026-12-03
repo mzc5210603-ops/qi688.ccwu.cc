@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODEGRID · 二维码工坊</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23e8562f'/><rect x='6' y='6' width='7' height='7' fill='white'/><rect x='19' y='6' width='7' height='7' fill='white'/><rect x='6' y='19' width='7' height='7' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="brand"><div class="glyph">▦</div><h1>CODEGRID</h1><p>QR CODE STUDIO</p></div>
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" data-t="text">文本</button>
+      <button class="tab" data-t="url">网址</button>
+      <button class="tab" data-t="wifi">WiFi</button>
+      <button class="tab" data-t="vcard">名片</button>
+    </div>
+    <div class="fields" id="fields"></div>
+    <div class="opts">
+      <div><label>前景色</label><input type="color" id="fg" value="#2b2b2b"></div>
+      <div><label>背景色</label><input type="color" id="bg" value="#ffffff"></div>
+      <div><label>尺寸</label><select id="size"><option>256</option><option>384</option><option>512</option></select></div>
+      <div><label>边距</label><select id="margin"><option value="1">小</option><option value="2" selected>中</option><option value="4">大</option></select></div>
+    </div>
+    <button class="gen" id="gen">生成二维码</button>
+  </div>
+  <div class="result" id="result">
+    <div class="qr-box"><canvas id="qr" width="256" height="256"></canvas></div>
+    <button class="dl" id="dl">下载 PNG</button>
+  </div>
+</div>
+<script src="qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
